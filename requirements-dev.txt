@@ -1,0 +1,43 @@
+# Development Requirements for Tvesa
+
+# Core dependencies (production)
+fastapi>=0.100.0
+flask>=2.0.0
+django>=4.0
+uvicorn>=0.20.0
+
+# Testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.0.0
+coverage>=7.0.0
+
+# Code quality
+black>=23.0.0
+ruff>=0.1.0
+mypy>=1.0.0
+isort>=5.12.0
+
+# Type checking support
+types-setuptools>=65.0.0
+
+# Documentation
+mkdocs>=1.4.0
+mkdocs-material>=9.0.0
+
+# Build and distribution
+build>=1.0.0
+wheel>=0.40.0
+twine>=4.0.0
+setuptools>=65.0.0
+
+# Development utilities
+ipython>=8.0.0
+ipdb>=0.13.0
+python-dotenv>=1.0.0
+
+# Performance profiling (optional)
+scalene>=1.5.0
+
+# Pre-commit hooks (optional)
+pre-commit>=3.0.0

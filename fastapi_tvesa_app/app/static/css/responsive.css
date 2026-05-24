@@ -1,0 +1,234 @@
+/* Responsive Design CSS */
+
+/* Mobile First Approach */
+
+/* Extra Small Devices (< 576px) */
+@media (max-width: 575.98px) {
+    html {
+        font-size: 14px;
+    }
+
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.125rem; }
+
+    .container {
+        padding: 0 0.5rem;
+    }
+
+    .btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .form-control {
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table {
+        font-size: 0.875rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.75rem 0.5rem;
+    }
+}
+
+/* Small Devices (576px - 767px) */
+@media (min-width: 576px) {
+    .container {
+        max-width: 540px;
+    }
+}
+
+/* Medium Devices (768px - 991px) */
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large Devices (992px - 1199px) */
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Extra Large Devices (>= 1200px) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* High Resolution Displays */
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1320px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background-color: white;
+    }
+
+    .navbar,
+    .sidebar,
+    .btn-secondary,
+    .btn-danger {
+        display: none;
+    }
+
+    .main-content {
+        padding: 0;
+    }
+
+    .card {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}
+
+/* Dark Mode (Optional) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --gray-50: #111827;
+        --gray-100: #1f2937;
+        --gray-200: #374151;
+        --gray-700: #d1d5db;
+        --gray-800: #e5e7eb;
+        --gray-900: #f3f4f6;
+    }
+
+    body {
+        background-color: #0f172a;
+        color: var(--gray-800);
+    }
+
+    .card {
+        background-color: #1f2937;
+    }
+
+    .form-control {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: var(--gray-800);
+    }
+
+    .navbar,
+    .sidebar {
+        background-color: #1f2937;
+        border-color: #374151;
+    }
+
+    table {
+        background-color: #1f2937;
+    }
+
+    table th,
+    table td {
+        border-color: #374151;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --primary-color: #0c3b9e;
+        --gray-700: #000;
+    }
+
+    body {
+        color: #000;
+    }
+
+    .btn {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Touch Devices */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover {
+        transform: none;
+    }
+
+    .form-control:focus {
+        box-shadow: none;
+        border-color: var(--primary-color);
+    }
+
+    .card:hover {
+        box-shadow: var(--box-shadow-sm);
+    }
+}
+
+/* Landscape Mobile */
+@media (max-height: 500px) {
+    .navbar-container {
+        padding: 0.5rem 1rem;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+}
+
+/* Landscape to Portrait Transition */
+@media (orientation: landscape) and (max-width: 768px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Print - Landscape */
+@media print and (orientation: landscape) {
+    .container {
+        max-width: 100%;
+    }
+
+    body {
+        font-size: 12px;
+    }
+}
