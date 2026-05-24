@@ -90,12 +90,9 @@ def home():
 
 ## Folder Structure
 
-- `tvesa/` – framework package
-- `docs/` – active documentation
-- `archive/docs/` – archived documentation sources
-- `tests/` – test suite
-- `examples/` – application examples
-- `benchmarks/` – performance benchmarks
+- `tvesa/` â€“ framework package
+- `docs/` â€“ active documentation
+- `fastapi_tvesa_app/` - fast api demo application using Tvesa
 
 ## Links to Advanced Documentation
 
@@ -104,17 +101,6 @@ def home():
 - [Architecture](docs/ARCHITECTURE.md)
 - [UI Guide](docs/UI_GUIDE.md)
 
-## Basic Development Commands
-
-```bash
-pip install -r requirements-dev.txt
-pytest tests/
-ruff check --fix tvesa/ tests/
-black tvesa/ tests/
-mypy tvesa/
-```
-
----
 
 For full architecture details, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 For API reference, see [docs/API_REFERENCE.md](docs/API_REFERENCE.md).
