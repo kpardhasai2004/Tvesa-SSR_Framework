@@ -9,6 +9,7 @@ Tvesa is a modern Python async streaming server-side rendering engine for buildi
 - **Hydration-ready** client runtime for interactive pages.
 - **Framework-agnostic adapters** for FastAPI, Flask, Django, and ASGI.
 - **Reactive state management** with signals and context.
+- **Polished example applications** for Flask and Django with dashboard-style UIs.
 
 ## Features
 
@@ -19,6 +20,7 @@ Tvesa is a modern Python async streaming server-side rendering engine for buildi
 - FastAPI / Flask / Django adapters
 - Lightweight HTML helper API
 - Asset registry and runtime injection
+- Dashboard-style sample apps with metrics, recent records, and a theme toggle
 
 ## Installation
 
@@ -88,11 +90,20 @@ def home():
     return tvesa.render_component(HomePage)
 ```
 
+## Example Applications
+
+- [flask_tvesa_app](flask_tvesa_app) - a polished Flask sample with a dashboard, quick actions, search insights, and a dark/light theme switch.
+- [django_tvesa_app](django_tvesa_app) - a Django sample that mirrors the same experience with recent records and themed layouts.
+
 ## Folder Structure
 
-- `tvesa/` – framework package
-- `docs/` – active documentation
-- `fastapi_tvesa_app/` - fast api demo application using Tvesa
+- `tvesa/` - core framework package
+- `docs/` - active documentation
+- `Docs/` - consolidated project documentation set
+- `flask_tvesa_app/` - Flask sample application
+- `django_tvesa_app/` - Django sample application
+- `tests/` - test suite
+- `benchmarks/` - performance benchmarks
 
 ## Links to Advanced Documentation
 
@@ -101,6 +112,17 @@ def home():
 - [Architecture](docs/ARCHITECTURE.md)
 - [UI Guide](docs/UI_GUIDE.md)
 
+## Basic Development Commands
+
+```bash
+pip install -r requirements-dev.txt
+pytest tests/
+ruff check --fix tvesa/ tests/
+black tvesa/ tests/
+mypy tvesa/
+```
+
+---
 
 For full architecture details, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 For API reference, see [docs/API_REFERENCE.md](docs/API_REFERENCE.md).

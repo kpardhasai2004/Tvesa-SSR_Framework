@@ -12,11 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Professional documentation and guides
 - Contributing guidelines
 - Development tooling setup
+- Flask and Django sample applications with dashboard-style interfaces
+- Dark/light theme toggle support for the sample apps
+- Recent records tables, metrics cards, and richer UI sections
 
 ### Changed
 - Reorganized repository structure for open source
 - Moved examples, benchmarks, and tests outside main package
 - Improved public API in `tvesa/__init__.py`
+- Consolidated documentation under the Docs folder and refreshed the UI guide
+
+### Fixed
+- Theme switching now updates the full shell, cards, pills, and inputs consistently in both sample apps
 
 ### Deprecated
 - Devtools inspector (moved to experimental)

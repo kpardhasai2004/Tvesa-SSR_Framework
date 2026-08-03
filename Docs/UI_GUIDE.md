@@ -20,23 +20,35 @@ return div({"class": "page-header"}, [
 ])
 ```
 
-## 2. UI Patterns
+## 2. Dashboard UI Patterns
 
 ### Card pattern
 
 - Use reusable cards for grouped content.
 - Keep header, body, and footer separate.
+- Apply consistent spacing, border, and background tokens for both light and dark themes.
 
 ### Panel pattern
 
 - Use panels for dashboards and settings pages.
 - Keep actions and summaries visible.
+- Combine metrics, activity lists, and recent records in a single, readable layout.
 
 ## 3. Theming
 
-- Use theme-specific class names such as `theme-dark`.
-- Use `data-` attributes for variant state.
-- Keep color, spacing, and typography in CSS.
+- Use CSS variables for surfaces such as panels, cards, pills, and inputs.
+- Use `data-theme` attributes to drive light/dark state.
+- Keep color, spacing, and typography consistent across the shell, cards, and navigation.
+- Persist theme preference in the browser so the experience remains stable between visits.
+
+Example pattern:
+
+```python
+attributes = {
+    "data-theme": "dark",
+    "style": "background: var(--panel-bg); color: var(--text-color);",
+}
+```
 
 ## 4. Layout Patterns
 
@@ -50,6 +62,8 @@ Use CSS grid or flex layouts for responsive structure.
 - Main content
 - Sidebar / navigation
 - Footer
+
+The sample Flask and Django applications use a header with a theme switch, a left navigation area, and a main content column that hosts cards, metrics, and tables.
 
 ## 5. Component Design Principles
 
