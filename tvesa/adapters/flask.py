@@ -85,29 +85,27 @@ class Tvesa:
         else:
             instance = component
 
-        # Create streaming generator
         def generate():
+            renderer = self._get_renderer()
+
+            async def collect_chunks():
+                chunks = []
+                async for chunk in renderer.stream(instance):
+                    chunks.append(chunk)
+                return chunks
+
             loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-
             try:
-                renderer = self._get_renderer()
-
-                # Stream component
-                async def stream_component():
-                    async for chunk in renderer.stream(instance):
-                        yield chunk
-
-                # Run async generator
-                for chunk in loop.run_until_complete(self._async_generator(stream_component())):
-                    yield chunk
-
-                # Include runtime if requested
-                if include_runtime:
-                    yield self._get_runtime_script()
-
+                asyncio.set_event_loop(loop)
+                chunks = loop.run_until_complete(collect_chunks())
             finally:
                 loop.close()
+
+            for chunk in chunks:
+                yield chunk
+
+            if include_runtime:
+                yield self._get_runtime_script()
 
         return Response(generate(), status=status, mimetype=mimetype)
 
@@ -194,6 +192,12 @@ class Tvesa:
 })(window);
 </script>
 """
+
+
+# Compatibility alias for older imports
+# Example: from tvesa.adapters.flask import tvesa
+# This keeps the public API usable while the adapter class remains Tvesa.
+tvesa = Tvesa
 
 
 def stream_component(include_runtime: bool = True):

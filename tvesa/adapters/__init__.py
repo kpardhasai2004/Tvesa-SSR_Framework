@@ -28,7 +28,7 @@ Usage examples are available in examples.py:
     app = ASGIApp()
 """
 
-from tvesa.adapters.flask import tvesa as FlaskTvesa
+from tvesa.adapters.flask import Tvesa as FlaskTvesa
 from tvesa.adapters.fastapi import component_response as fastapi_component_response
 from tvesa.adapters.django import component_response as django_component_response
 from tvesa.adapters.asgi import ASGIApp, component_response as asgi_component_response

@@ -12,30 +12,16 @@ Example:
         return component_response(HomePage)
 """
 
-import asyncio
-from django.http import StreamingHttpResponse, HttpResponse
-from tvesa.renderer.astream import AsyncStreamRenderer
-from tvesa.core.renderer import AsyncRenderer
+from django.http import HttpResponse
+from tvesa.core.renderer import render as sync_render
 
 
 class TvesaDjango:
     """Django integration for Tvesa."""
 
     def __init__(self, debug: bool = False):
-        """
-        Initialize Django adapter.
-        
-        Args:
-            debug: Enable debug logging
-        """
+        """Initialize Django adapter."""
         self.debug = debug
-        self._renderer = None
-
-    def _get_renderer(self) -> AsyncStreamRenderer:
-        """Get or create renderer instance."""
-        if self._renderer is None:
-            self._renderer = AsyncStreamRenderer(debug=self.debug)
-        return self._renderer
 
     def component_response(
         self,
@@ -44,7 +30,7 @@ class TvesaDjango:
         status: int = 200,
         content_type: str = "text/html; charset=utf-8",
         include_runtime: bool = True,
-    ) -> StreamingHttpResponse:
+    ) -> HttpResponse:
         """
         Render a component to Django StreamingHttpResponse.
 
@@ -73,43 +59,10 @@ class TvesaDjango:
         else:
             instance = component
 
-        def generate():
-            """Stream component chunks."""
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-
-            try:
-                renderer = self._get_renderer()
-
-                async def stream_component():
-                    async for chunk in renderer.stream(instance):
-                        yield chunk
-
-                # Run async generator
-                for chunk in loop.run_until_complete(
-                    self._async_generator(stream_component())
-                ):
-                    yield chunk
-
-                # Include runtime if requested
-                if include_runtime:
-                    yield self._get_runtime_script()
-
-            finally:
-                loop.close()
-
-        response = StreamingHttpResponse(
-            generate(),
-            status=status,
-            content_type=content_type,
-        )
-
-        return response
-
-    async def _async_generator(self, gen):
-        """Convert async generator to sync."""
-        async for chunk in gen:
-            yield chunk
+        html = sync_render(instance)
+        if include_runtime:
+            html = html + self._get_runtime_script()
+        return HttpResponse(html, status=status, content_type=content_type)
 
     def _get_runtime_script(self) -> str:
         """Get hydration runtime script tag."""
@@ -201,7 +154,7 @@ def component_response(
     status: int = 200,
     content_type: str = "text/html; charset=utf-8",
     include_runtime: bool = True,
-) -> StreamingHttpResponse:
+) -> HttpResponse:
     """
     Render a component to Django StreamingHttpResponse.
 
